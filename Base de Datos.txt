@@ -1,0 +1,28 @@
+create database Plataforma_Cursos_Online;
+
+use Plataforma_Cursos_Online;
+
+create table categoria(
+id_categoria int auto_increment primary key,
+nom_categoria varchar(50)
+);
+
+create table curso(
+id_curso int auto_increment primary key,
+nom_curso varchar(50),
+fecha_inicio_curso date,
+fecha_finalizacion_curso date);
+
+create table estudiante(
+id_estudiante int auto_increment primary key,
+nom_estudiante varchar(50),
+email_estudiante varchar(90),
+fk_id_curso int,
+foreign key (fk_id_curso) references curso(id_curso));
+
+create table estudiantes_cursos(
+id_estudiante int,
+id_curso int,
+primary key (id_estudiante, id_curso),
+foreign key (id_estudiante) references estudiante(id_estudiante),
+foreign key (id_curso) references curso(id_curso));
